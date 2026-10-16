@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Дневник зала</title>
+<style>
+/* Цвета — как у дизель-монитора и vpn-speedtest: тёмный «терминал», бирюзовый акцент */
+:root{
+  --bg:#0a0e12;--surface:#111820;--surface2:#0d141b;--text:#d8efe9;--muted:#7a9a92;
+  --accent:#00d2aa;--accent2:#00aaff;--warn:#ffb347;--danger:#ff5f5f;--purple:#aa88ff;
+  --line:rgba(0,210,170,.18);--grid:rgba(0,210,170,.06);--on-accent:#04110d;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#eef3f1;--surface:#ffffff;--surface2:#f6faf9;--text:#10201c;--muted:#5a6f69;
+    --accent:#00977a;--accent2:#0078c8;--warn:#b86a00;--danger:#d23b3b;--purple:#6b4fd0;
+    --line:rgba(0,120,100,.22);--grid:rgba(0,120,100,.07);--on-accent:#ffffff;color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#eef3f1;--surface:#ffffff;--surface2:#f6faf9;--text:#10201c;--muted:#5a6f69;
+  --accent:#00977a;--accent2:#0078c8;--warn:#b86a00;--danger:#d23b3b;--purple:#6b4fd0;
+  --line:rgba(0,120,100,.22);--grid:rgba(0,120,100,.07);--on-accent:#ffffff;color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Courier New",monospace;
+  font-size:15px;line-height:1.4;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px);background-size:100% 4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;height:52px}
+.brand{font-weight:700;letter-spacing:.08em;color:var(--accent);font-size:16px}
+.brand small{color:var(--muted);font-weight:400;letter-spacing:.15em;font-size:10px;margin-left:6px}
+.spacer{flex:1}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);display:inline-block}
+.dot.ok{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.dot.wait{background:var(--warn);animation:pulse 1.5s infinite}
+.dot.err{background:var(--danger)}
+@keyframes pulse{50%{opacity:.35}}
+.iconbtn{background:none;border:1px solid var(--line);color:var(--text);border-radius:6px;
+  height:34px;min-width:34px;font:inherit;cursor:pointer}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;margin:12px 0}
+.lbl{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.big{font-size:30px;font-weight:700;color:var(--accent);line-height:1.05}
+.row{display:flex;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.btn{background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:6px;
+  padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.btn:active,.btn.on{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.danger{border-color:var(--danger);color:var(--danger)}
+.btn.wide{width:100%}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:20px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:40px}
+.chip.on{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.chip.next::after{content:" •";color:var(--warn)}
+h2{font-size:18px;margin:4px 0 2px}
+.muted{color:var(--muted)}
+.accent{color:var(--accent)} .warn{color:var(--warn)} .danger{color:var(--danger)}
+/* Карточка упражнения */
+.ex{position:relative}
+.ex.done{border-color:var(--accent)}
+.ex .num{color:var(--muted);font-size:12px}
+.ex .name{font-weight:700;font-size:16px;margin:2px 0}
+.ex .meta{font-size:12px;color:var(--muted)}
+.last{font-size:13px;margin:8px 0 10px;padding:6px 8px;border-left:2px solid var(--accent2);background:var(--surface2)}
+.inputs{display:grid;grid-template-columns:44px 1fr 44px 74px 60px;gap:6px;align-items:end}
+.inputs label{display:block}
+.num-in{width:100%;height:52px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);
+  color:var(--text);font:inherit;font-size:24px;font-weight:700;text-align:center}
+.num-in.small{font-size:18px}
+.num-in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,210,170,.25)}
+.step{height:52px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);color:var(--accent);
+  font:inherit;font-size:24px;cursor:pointer}
+.step:active{background:var(--accent);color:var(--on-accent)}
+.check{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface2);color:var(--muted);font-size:20px;cursor:pointer}
+.ex.done .check{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.pr{color:var(--warn);font-weight:700}
+.how{font-size:14px;margin:10px 0 6px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pics img{width:100%;height:120px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.pics img:first-child{object-fit:contain}
+/* Нижнее меню */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+nav button{background:none;border:none;color:var(--muted);font:inherit;font-size:11px;height:60px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button b{font-size:20px;font-weight:400}
+nav button.on{color:var(--accent)}
+/* Сравнение с прошлым таким же днём */
+.cmp td{padding:6px 4px}
+.up{color:var(--accent);font-weight:700} .down{color:var(--warn);font-weight:700}
+/* Графики */
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{fill:var(--muted);font-size:10px;font-family:inherit}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:400}
+td.r,th.r{text-align:right}
+select,input.txt{width:100%;height:46px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);
+  color:var(--text);font:inherit;font-size:15px;padding:0 10px}
+.hist-item{cursor:pointer}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--accent);
+  color:var(--text);padding:10px 16px;border-radius:6px;z-index:9;font-size:14px;max-width:90vw}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10;display:flex;align-items:center;justify-content:center;padding:16px}
+.viewer img{max-width:100%;max-height:100%;border-radius:6px;background:#fff}
+@media (max-width:380px){.inputs{grid-template-columns:40px 1fr 40px 64px 52px}.num-in{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">GYM·LOG<small>дневник зала</small></div>
+  <div class="spacer"></div>
+  <span class="dot" id="syncDot" title="Синхронизация"></span>
+  <button class="iconbtn" id="themeBtn" title="Тема" aria-label="Сменить тему">◐</button>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<nav><div class="wrap">
+  <button data-view="today" class="on"><b>🏋</b>Тренировка</button>
+  <button data-view="progress"><b>📈</b>Прогресс</button>
+  <button data-view="history"><b>🗓</b>История</button>
+  <button data-view="settings"><b>⚙</b>Настройки</button>
+</div></nav>
+
+<script src="plan.js"></script>
+<script>
+"use strict";
+// ---------- План и хранилище ----------
+const PLAN = window.PLAN;
+const TRAIN_DAYS = PLAN.days.filter(d => !d.rest);
+const EXERCISES = {};
+PLAN.days.forEach(d => d.exercises.forEach((e, i) => EXERCISES[e.id] = {...e, day: d, idx: i + 1}));
+
+const STORE_KEY = "gymlog.v1";
+const SETTINGS_KEY = "gymlog.settings.v1";
+
+function safeGet(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+}
+function safeSet(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { toast("Не удалось сохранить в браузере"); return false; }
+}
+
+// Запись из Gist или файла пускаем только в проверенном виде: числа — числами, дата — датой, день — из плана
+const DAY_NS = new Set(PLAN.days.map(d => d.n));
+const EPOCH = "1970-01-01T00:00:00.000Z";
+const cleanNum = v => (typeof v === "number" && isFinite(v) && v >= 0 && v < 10000) ? v : null;
+const isTime = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(v) && !isNaN(Date.parse(v))
+  && new Date(Date.parse(v)).toISOString().slice(0, 10) === v.slice(0, 10);
+// Одна запись времени для всех (с миллисекундами), чтобы строки сравнивались по порядку времени
+const normTime = v => isTime(v) ? new Date(Date.parse(v)).toISOString() : EPOCH;
+// Настоящая дата календаря: «2026-99-99» не пройдёт
+const isDate = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + "T00:00:00Z"))
+  && new Date(v + "T00:00:00Z").toISOString().slice(0, 10) === v;
+function cleanWorkout(w) {
+  if (!w || typeof w !== "object" || typeof w.id !== "string" || !/^[\w-]{1,40}$/.test(w.id)) return null;
+  if (!isDate(w.date) || !DAY_NS.has(w.day)) return null;
+  const items = {};
+  for (const [id, it] of Object.entries(w.items || {})) {
+    if (!(id in EXERCISES) || !it || typeof it !== "object") continue;
+    // Без своего времени упражнение считается самым старым: правка с другого устройства его не проиграет
+    items[id] = {w: cleanNum(it.w), r: Math.round(cleanNum(it.r) ?? 0), s: Math.round(cleanNum(it.s) ?? 0), done: it.done === true,
+      t: normTime(it.t)};
+  }
+  const updated = normTime(w.updated);
+  return {id: w.id, date: w.date, day: w.day, items, updated, ...(w.deleted === true ? {deleted: true} : {})};
+}
+const cleanList = list => (Array.isArray(list) ? list : []).map(cleanWorkout).filter(Boolean);
+
+let store = {workouts: cleanList(safeGet(STORE_KEY, {}).workouts)};
+let settings = Object.assign({theme: "auto", step: 2.5, token: "", gistId: ""}, safeGet(SETTINGS_KEY, {}));
+
+// Перед записью сливаем с тем, что уже лежит в браузере: вторая вкладка не затрёт записи первой
+function writeStore() {
+  store.workouts = merge(safeGet(STORE_KEY, {}).workouts, store.workouts);
+  safeSet(STORE_KEY, store);
+}
+function saveStore() { writeStore(); scheduleSync(); }
+function saveSettings() { safeSet(SETTINGS_KEY, settings); }
+
+const live = () => store.workouts.filter(w => !w.deleted);
+const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const parseNum = s => { const v = parseFloat(String(s).replace(",", ".")); return isFinite(v) ? v : null; };
+const fmt = v => v == null ? "—" : (Math.round(v * 100) / 100).toString().replace(".", ",");
+const fmtDate = s => { const [y, m, d] = s.split("-"); return d + "." + m; };
+const fmtDateLong = s => new Date(s + "T12:00").toLocaleDateString("ru-RU", {weekday: "short", day: "numeric", month: "long"});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+// Повторы из плана: «12–15» → 12, «10 на руку» → 10
+const planReps = r => parseInt(r, 10) || 10;
+
+// «3×10 на руку» — каждая рука делает свои повторы, поэтому тоннаж вдвое больше
+const perArm = id => /на руку/.test((EXERCISES[id] || {}).reps || "") ? 2 : 1;
+// null — вес не вписан; 0 повторов при вписанном весе — это 0 кг, а не «нет данных»
+const exTon = (id, it) => it && it.w != null ? it.w * (it.r || 0) * (it.s || 0) * perArm(id) : null;
+function tonnage(w) {
+  let t = 0;
+  for (const [id, it] of Object.entries(w.items || {})) t += exTon(id, it) || 0;
+  return t;
+}
+function filledCount(w) { return Object.values(w.items || {}).filter(it => it.w != null).length; }
+
+// Все подходы к упражнению по датам: [{date, w, r, s}]
+function exHistory(exId) {
+  return live().filter(w => w.items && w.items[exId] && w.items[exId].w != null)
+    .map(w => ({date: w.date, wid: w.id, ...w.items[exId]}))
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+function lastBefore(exId, workoutId) {
+  const h = exHistory(exId).filter(x => x.wid !== workoutId);
+  return h.length ? h[h.length - 1] : null;
+}
+function bestWeight(exId, exceptId) {
+  let best = null;
+  for (const x of exHistory(exId)) if (x.wid !== exceptId && (best == null || x.w > best)) best = x.w;
+  return best;
+}
+
+// Следующий день цикла: после последней тренировки — следующий по кругу (A1 → A2 → A3 → B1 …)
+function lastWorkout() {
+  const l = live().filter(w => filledCount(w) > 0).sort((a, b) => (a.date + a.updated).localeCompare(b.date + b.updated));
+  return l.length ? l[l.length - 1] : null;
+}
+function suggestedDay() {
+  const last = lastWorkout();
+  if (!last) return TRAIN_DAYS[0];
+  const pos = PLAN.days.findIndex(d => d.n === last.day);
+  for (let k = 1; k <= PLAN.days.length; k++) {
+    const d = PLAN.days[(pos + k) % PLAN.days.length];
+    if (!d.rest) return d;
+  }
+  return TRAIN_DAYS[0];
+}
+// По циклу после последней тренировки сегодня может выпасть отдых
+function restHint() {
+  const last = lastWorkout();
+  if (!last || last.date === todayStr()) return "";
+  const pos = PLAN.days.findIndex(d => d.n === last.day);
+  const next = PLAN.days[(pos + 1) % PLAN.days.length];
+  return next.rest ? "По циклу после дня " + last.day + " — день отдыха. Если уже отдохнул, начинай." : "";
+}
+
+// ---------- Экран «Тренировка» ----------
+let view = "today";
+let chosenDay = null;      // номер дня, выбранный чипом
+let currentId = null;      // id тренировки, которую сейчас пишем
+
+function workoutFor(dayN, create) {
+  const t = todayStr();
+  let w = live().find(x => x.date === t && x.day === dayN);
+  if (!w && create) {
+    // Имя тренировки — из даты и дня: две вкладки или два телефона пишут в одну и ту же тренировку
+    const id = t + "_d" + dayN;
+    const now = new Date().toISOString();
+    const old = store.workouts.find(x => x.id === id);
+    if (old) {  // её удалили сегодня и начали заново — возвращаем пустой
+      delete old.deleted;
+      for (const it of Object.values(old.items)) Object.assign(it, {w: null, done: false, t: now});
+      old.updated = now;
+      w = old;
+    } else {
+      w = {id, date: t, day: dayN, items: {}, updated: now};
+      store.workouts.push(w);
+    }
+  }
+  return w;
+}
+
+function renderToday() {
+  const sug = suggestedDay();
+  const todays = live().filter(w => w.date === todayStr() && filledCount(w) > 0);
+  if (chosenDay == null) chosenDay = todays.length ? todays[todays.length - 1].day : sug.n;
+  const day = PLAN.days.find(d => d.n === chosenDay);
+  const w = workoutFor(day.n, false);
+  currentId = w ? w.id : null;
+  const last = lastWorkout();
+  const hint = restHint();
+
+  let h = `<div class="card">
+    <div class="lbl">Сегодня · ${esc(fmtDateLong(todayStr()))}</div>
+    <h2>День ${day.n} · <span class="accent">${day.code}</span> ${esc(day.title)}</h2>
+    <div class="muted" style="font-size:13px">${last ? "Прошлая тренировка: день " + last.day + ", " + fmtDate(last.date) : "Первая тренировка — удачи!"}
+    ${day.n !== sug.n ? ` · по циклу сейчас <b class="warn">день ${sug.n}</b>` : ""}</div>
+    ${hint ? `<div class="warn" style="font-size:13px;margin-top:6px">${esc(hint)}</div>` : ""}
+    <div class="chips" style="margin-top:10px">${TRAIN_DAYS.map(d =>
+      `<button class="chip ${d.n === day.n ? "on" : ""} ${d.n === sug.n ? "next" : ""}" data-day="${d.n}">${d.code} ${esc(d.title.split(" + ")[0])}</button>`).join("")}</div>
+  </div>`;
+
+  h += `<div class="grid3">
+    <div class="card" style="margin:0"><div class="lbl">Сделано</div><div class="big" id="sDone">${w ? filledCount(w) : 0}/${day.exercises.length}</div></div>
+    <div class="card" style="margin:0"><div class="lbl">Тоннаж, кг</div><div class="big" id="sTon">${w ? Math.round(tonnage(w)) : 0}</div></div>
+    <div class="card" style="margin:0"><div class="lbl">Рекорды</div><div class="big" id="sPr" style="color:var(--warn)">${w ? countPR(w) : 0}</div></div>
+  </div>`;
+
+  day.exercises.forEach((e, i) => {
+    const it = (w && w.items[e.id]) || {};
+    const prev = lastBefore(e.id, currentId);
+    const best = bestWeight(e.id, currentId);
+    const isPr = it.w != null && best != null && it.w > best;
+    h += `<div class="card ex ${it.done ? "done" : ""}" data-ex="${e.id}">
+      <button class="check" data-act="done" aria-label="Готово">✓</button>
+      <div class="num">${i + 1} / ${day.exercises.length} · ${esc(e.muscle)}</div>
+      <div class="name" style="padding-right:46px">${esc(e.name)}</div>
+      <div class="meta">План: ${e.sets} × ${esc(e.reps)}</div>
+      <div class="last">${prev ? `Прошлый раз <b class="accent">${fmt(prev.w)} кг</b> × ${prev.r} × ${prev.s} · ${fmtDate(prev.date)}`
+          + (best != null ? ` · рекорд ${fmt(best)}` : "") : `<span class="muted">Раньше не делал — начни с лёгкого веса</span>`}
+        <span class="pr" data-pr ${isPr ? "" : "hidden"}> · 🏆 новый рекорд!</span></div>
+      <div class="inputs">
+        <button class="step" data-act="minus" aria-label="Меньше">−</button>
+        <label><div class="lbl">Вес, кг</div><input class="num-in" data-f="w" inputmode="decimal" autocomplete="off"
+          placeholder="${prev ? fmt(prev.w) : "0"}" value="${it.w != null ? fmt(it.w) : ""}"></label>
+        <button class="step" data-act="plus" aria-label="Больше">+</button>
+        <label><div class="lbl">Повт.</div><input class="num-in small" data-f="r" inputmode="numeric" value="${it.r ?? planReps(e.reps)}"></label>
+        <label><div class="lbl">Подх.</div><input class="num-in small" data-f="s" inputmode="numeric" value="${it.s ?? e.sets}"></label>
+      </div>
+      <div class="how">${esc(e.how)}</div>
+      <div class="pics">${e.tech ? `<img loading="lazy" src="${e.tech}" alt="Как делать">` : ""}${e.where ? `<img loading="lazy" src="${e.where}" alt="Где в зале">` : ""}</div>
+    </div>`;
+  });
+  h += `<div class="card" id="cmp">${renderCompare(day, w)}</div>`;
+  h += `<p class="muted" style="font-size:12px;text-align:center">Всё сохраняется само при вводе. Пусто в поле веса — упражнение не считается.</p>`;
+  return h;
+}
+
+function countPR(w) {
+  let n = 0;
+  for (const [id, it] of Object.entries(w.items || {})) {
+    const b = bestWeight(id, w.id);
+    if (it.w != null && b != null && it.w > b) n++;
+  }
+  return n;
+}
+
+// Группа мышц — первое слово из столбца «Мышца»: «Спина (верх)» → «Спина»
+const muscleGroup = e => e.muscle.split(" (")[0];
+
+// Прошлый раз ТОГО ЖЕ дня цикла (A1 с прошлым A1, не с B1)
+function prevSameDay(dayN, exceptId) {
+  const l = live().filter(w => w.day === dayN && w.id !== exceptId && filledCount(w) > 0 && w.date < todayStr())
+    .sort((a, b) => (a.date + a.updated).localeCompare(b.date + b.updated));
+  return l.length ? l[l.length - 1] : null;
+}
+
+// Сводка по группам мышц: сравниваем только упражнения, записанные и сегодня, и в прошлый раз
+function renderCompare(day, w) {
+  const prev = prevSameDay(day.n, w ? w.id : null);
+  if (!prev) return `<div class="lbl">Сравнение по мышцам</div><div class="muted" style="font-size:13px;margin-top:4px">
+    Первый раз день ${day.code} — в следующий раз здесь будет «больше / меньше, чем прошлый раз».</div>`;
+  const groups = [];
+  day.exercises.forEach(e => {
+    const g = muscleGroup(e);
+    let row = groups.find(x => x.g === g);
+    if (!row) groups.push(row = {g, now: 0, was: 0, n: 0, total: 0});
+    row.total++;
+    const a = exTon(e.id, w && w.items[e.id]), b = exTon(e.id, prev.items[e.id]);
+    if (a != null && b != null) { row.now += a; row.was += b; row.n++; }
+  });
+  const sum = {g: "Весь день", now: 0, was: 0, n: 0, total: 0};
+  groups.forEach(r => { sum.now += r.now; sum.was += r.was; sum.n += r.n; sum.total += r.total; });
+  const cell = r => {
+    if (!r.n) return `<td class="r muted">—</td><td class="r muted">—</td><td class="r muted">ещё не вписано</td>`;
+    const d = r.now - r.was, pct = r.was ? Math.round(d / r.was * 100) : 0;
+    const cls = d > 0 ? "up" : d < 0 ? "down" : "muted";
+    const txt = d === 0 ? "столько же" : (d > 0 ? "▲ +" : "▼ ") + Math.round(d) + " кг (" + (d > 0 ? "+" : "") + pct + "%)";
+    return `<td class="r">${Math.round(r.was)}</td><td class="r"><b>${Math.round(r.now)}</b></td><td class="r ${cls}">${txt}</td>`;
+  };
+  return `<div class="lbl">Сравнение с прошлым ${day.code} · ${fmtDate(prev.date)}</div>
+    <table class="cmp" style="margin-top:6px"><tr><th class="lbl">Мышцы</th><th class="lbl r">Было</th><th class="lbl r">Сегодня</th><th class="lbl r">Разница</th></tr>
+    ${groups.map(r => `<tr><td>${esc(r.g)}<div class="muted" style="font-size:11px">${r.n} из ${r.total} упр.</div></td>${cell(r)}</tr>`).join("")}
+    <tr><td><b>${sum.g}</b></td>${cell(sum)}</tr></table>
+    <div class="muted" style="font-size:11px;margin-top:6px">Тоннаж = вес × повторы × подходы. Считаются только упражнения, вписанные в оба дня.</div>`;
+}
+
+function updateItem(exId, patch) {
+  // Сначала подтягиваем то, что записала другая вкладка, — правим свежее упражнение, а не устаревшее
+  store.workouts = merge(safeGet(STORE_KEY, {}).workouts, store.workouts);
+  const day = PLAN.days.find(d => d.n === chosenDay);
+  const w = workoutFor(day.n, true);
+  currentId = w.id;
+  const e = EXERCISES[exId];
+  const it = w.items[exId] || {w: null, r: planReps(e.reps), s: e.sets};
+  const now = new Date().toISOString();
+  Object.assign(it, patch, {t: now});
+  w.items[exId] = it;
+  w.updated = now;
+  saveStore();
+  // После сохранения список заменён проверенными копиями — берём свежую, чтобы экран показывал сохранённое
+  refreshStats(workoutFor(day.n, false), exId);
+}
+
+// Обновляем цифры без перерисовки, чтобы не сбивать фокус и клавиатуру
+function refreshStats(w, exId) {
+  const day = PLAN.days.find(d => d.n === chosenDay);
+  const q = id => document.getElementById(id);
+  if (q("sDone")) q("sDone").textContent = filledCount(w) + "/" + day.exercises.length;
+  if (q("sTon")) q("sTon").textContent = Math.round(tonnage(w));
+  if (q("sPr")) q("sPr").textContent = countPR(w);
+  if (q("cmp")) q("cmp").innerHTML = renderCompare(day, w);
+  const card = document.querySelector(`[data-ex="${exId}"]`);
+  if (card) {
+    const it = w.items[exId];
+    const best = bestWeight(exId, w.id);
+    card.querySelector("[data-pr]").hidden = !(it.w != null && best != null && it.w > best);
+    card.classList.toggle("done", !!it.done);
+  }
+}
+
+// ---------- Экран «Прогресс» ----------
+let progressEx = null;
+
+function weekKey(dateStr) {
+  const d = new Date(dateStr + "T12:00");
+  const day = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - day);
+  return d.toISOString().slice(0, 10);
+}
+
+function renderProgress() {
+  const ws = live().filter(w => filledCount(w) > 0);
+  if (!ws.length) return `<div class="card"><h2>Прогресс</h2><p class="muted">Здесь появятся графики после первой тренировки.</p></div>`;
+  const weeks = {};
+  ws.forEach(w => { const k = weekKey(w.date); weeks[k] = (weeks[k] || 0) + tonnage(w); });
+  const weekKeys = Object.keys(weeks).sort().slice(-8);
+  const thisWeek = weeks[weekKey(todayStr())] || 0;
+  let prs = 0;
+  // Рекорды за 30 дней: вес выше всего, что было до этой даты
+  const since = new Date(); since.setDate(since.getDate() - 30);
+  const sinceStr = since.toISOString().slice(0, 10);
+  Object.keys(EXERCISES).forEach(id => {
+    let best = null;
+    exHistory(id).forEach(x => { if (best != null && x.w > best && x.date >= sinceStr) prs++; if (best == null || x.w > best) best = x.w; });
+  });
+
+  const done = Object.keys(EXERCISES).filter(id => exHistory(id).length);
+  if (!progressEx || !done.includes(progressEx)) progressEx = done[0];
+
+  let h = `<div class="grid3" style="margin-top:12px">
+    <div class="card" style="margin:0"><div class="lbl">Тренировок</div><div class="big">${ws.length}</div></div>
+    <div class="card" style="margin:0"><div class="lbl">Эта неделя, т</div><div class="big">${fmt(thisWeek / 1000)}</div></div>
+    <div class="card" style="margin:0"><div class="lbl">Рекорды 30 дн</div><div class="big" style="color:var(--warn)">${prs}</div></div>
+  </div>`;
+  h += `<div class="card"><div class="lbl">Тоннаж по неделям, кг (вес × повторы × подходы)</div>${barChart(weekKeys.map(k => ({label: fmtDate(k), v: weeks[k]})))}</div>`;
+  h += `<div class="card"><div class="lbl" style="margin-bottom:6px">Упражнение</div>
+    <select id="exSel">${TRAIN_DAYS.map(d => `<optgroup label="${d.code} ${esc(d.title)}">${d.exercises.map(e =>
+      `<option value="${e.id}" ${e.id === progressEx ? "selected" : ""} ${done.includes(e.id) ? "" : "disabled"}>${esc(e.name)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+  const hist = exHistory(progressEx);
+  if (hist.length) {
+    const first = hist[0].w, lastW = hist[hist.length - 1].w, best = Math.max(...hist.map(x => x.w));
+    h += `<div class="grid3" style="margin:12px 0">
+      <div><div class="lbl">Было</div><div class="big" style="font-size:22px">${fmt(first)}</div></div>
+      <div><div class="lbl">Сейчас</div><div class="big" style="font-size:22px">${fmt(lastW)}</div></div>
+      <div><div class="lbl">Рекорд</div><div class="big" style="font-size:22px;color:var(--warn)">${fmt(best)}</div></div></div>`;
+    h += lineChart(hist.map(x => ({label: fmtDate(x.date), v: x.w})));
+    h += `<table style="margin-top:8px"><tr><th class="lbl">Дата</th><th class="lbl r">Вес</th><th class="lbl r">Повт × подх</th></tr>
+      ${hist.slice().reverse().map(x => `<tr><td>${fmtDate(x.date)}</td><td class="r ${x.w === best ? "pr" : ""}">${fmt(x.w)} кг</td><td class="r">${x.r} × ${x.s}</td></tr>`).join("")}</table>`;
+  }
+  return h + "</div>";
+}
+
+function barChart(pts) {
+  if (!pts.length) return "";
+  const W = 340, H = 140, pad = 22, max = Math.max(...pts.map(p => p.v), 1);
+  const bw = (W - pad) / pts.length;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${pts.map((p, i) => {
+    const h = (H - 34) * p.v / max, x = pad + i * bw + 3, y = H - 18 - h;
+    return `<rect x="${x}" y="${y}" width="${bw - 6}" height="${h}" rx="2" fill="var(--accent)" opacity="${i === pts.length - 1 ? 1 : .55}"/>
+      <text x="${x + (bw - 6) / 2}" y="${H - 5}" text-anchor="middle">${p.label}</text>
+      <text x="${x + (bw - 6) / 2}" y="${y - 3}" text-anchor="middle">${Math.round(p.v)}</text>`;
+  }).join("")}</svg>`;
+}
+
+function lineChart(pts) {
+  const W = 340, H = 150, padL = 30, padB = 18, padT = 12;
+  const vs = pts.map(p => p.v);
+  let lo = Math.min(...vs), hi = Math.max(...vs);
+  if (hi === lo) { lo -= 5; hi += 5; }
+  const x = i => padL + (pts.length === 1 ? (W - padL) / 2 : i * (W - padL - 8) / (pts.length - 1));
+  const y = v => padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo));
+  const line = pts.map((p, i) => `${x(i)},${y(p.v)}`).join(" ");
+  const area = `${x(0)},${H - padB} ${line} ${x(pts.length - 1)},${H - padB}`;
+  const every = Math.ceil(pts.length / 6);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">
+    <line x1="${padL}" x2="${W}" y1="${y(hi)}" y2="${y(hi)}" stroke="var(--line)"/>
+    <line x1="${padL}" x2="${W}" y1="${y(lo)}" y2="${y(lo)}" stroke="var(--line)"/>
+    <text x="2" y="${y(hi) + 4}">${fmt(hi)}</text><text x="2" y="${y(lo) + 4}">${fmt(lo)}</text>
+    <polygon points="${area}" fill="var(--accent)" opacity=".08"/>
+    <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="3.5" fill="var(--accent)"/>` +
+      (i % every === 0 || i === pts.length - 1 ? `<text x="${x(i)}" y="${H - 4}" text-anchor="${i === pts.length - 1 && pts.length > 1 ? "end" : "middle"}">${p.label}</text>` : "")).join("")}
+  </svg>`;
+}
+
+// ---------- Экран «История» ----------
+let openHist = null;
+function renderHistory() {
+  const ws = live().filter(w => filledCount(w) > 0).sort((a, b) => b.date.localeCompare(a.date) || b.updated.localeCompare(a.updated));
+  if (!ws.length) return `<div class="card"><h2>История</h2><p class="muted">Пока пусто.</p></div>`;
+  return ws.map(w => {
+    const d = PLAN.days.find(x => x.n === w.day);
+    const open = openHist === w.id;
+    return `<div class="card hist-item" data-hist="${w.id}">
+      <div class="row"><div><div class="lbl">${esc(fmtDateLong(w.date))}</div>
+        <b>${d.code}</b> ${esc(d.title)}</div><div class="spacer"></div>
+        <div style="text-align:right"><div class="big" style="font-size:20px">${Math.round(tonnage(w))}</div><div class="lbl">кг · ${filledCount(w)} упр.</div></div></div>
+      ${open ? `<table style="margin-top:8px">${d.exercises.filter(e => w.items[e.id] && w.items[e.id].w != null).map(e => {
+        const it = w.items[e.id];
+        return `<tr><td>${esc(e.name)}</td><td class="r"><b>${fmt(it.w)}</b> × ${it.r} × ${it.s}</td></tr>`;
+      }).join("")}</table>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" data-edit="${w.id}">Открыть</button><div class="spacer"></div>
+      <button class="btn danger" data-del="${w.id}">Удалить</button></div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+// ---------- Экран «Настройки» ----------
+function renderSettings() {
+  return `<div class="card"><div class="lbl">Тема</div><div class="chips">
+      ${[["auto", "Как в телефоне"], ["dark", "Тёмная"], ["light", "Светлая"]].map(([k, t]) =>
+        `<button class="chip ${settings.theme === k ? "on" : ""}" data-theme="${k}">${t}</button>`).join("")}</div></div>
+    <div class="card">
+      <label><div class="lbl">Шаг кнопок ±, кг</div><input class="txt" id="setStep" inputmode="decimal" value="${fmt(settings.step)}"></label>
+    </div>
+    <div class="card"><div class="lbl">Синхронизация между устройствами</div>
+      <p style="font-size:13px" class="muted">Записи хранятся в телефоне и копируются в ваш личный Gist на GitHub.
+      Токен вводится один раз на каждом устройстве и хранится только в этом браузере.</p>
+      <label><div class="lbl">Токен GitHub (право gist)</div><input class="txt" id="setToken" type="password" autocomplete="off" placeholder="${settings.token ? "сохранён — пусто = не менять" : "вставьте токен"}"></label>
+      <label style="display:block;margin-top:8px"><div class="lbl">ID Gist (пусто — создам сам)</div><input class="txt" id="setGist" autocomplete="off" value="${esc(settings.gistId)}"></label>
+      <div class="row" style="margin-top:10px"><button class="btn" id="syncNow">Синхронизировать</button>
+        <span class="muted" style="font-size:12px" id="syncMsg">${esc(syncMsg)}</span></div>
+    </div>
+    <div class="card"><div class="lbl">Резервная копия</div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" id="exportBtn">Скачать файл</button>
+      <label class="btn ghost" style="display:inline-flex;align-items:center">Загрузить файл<input type="file" id="importFile" accept=".json,application/json" hidden></label></div>
+    </div>
+    <p class="muted" style="font-size:12px;text-align:center">План: ${PLAN.days.length} дней, ${Object.keys(EXERCISES).length} упражнений · записей: ${live().length}</p>`;
+}
+
+// ---------- Синхронизация с Gist ----------
+const GIST_FILE = "gymlog.json";
+let syncTimer = null, syncBusy = false, syncAgain = false, syncMsg = "";
+
+function setDot(state, msg) {
+  const d = document.getElementById("syncDot");
+  d.className = "dot " + state;
+  d.title = msg || "";
+  syncMsg = msg || "";
+  const m = document.getElementById("syncMsg");
+  if (m) m.textContent = syncMsg;
+}
+
+// Слияние по упражнениям: из двух версий одной тренировки у каждого упражнения берём более свежее (поле t).
+// Удаление побеждает, если оно не старше другой версии (при равном времени — тоже).
+function mergeOne(x, y) {
+  const items = {...x.items};
+  for (const [id, it] of Object.entries(y.items)) {
+    const cur = items[id];
+    if (!cur || it.t >= cur.t) items[id] = it;  // при равном времени — вторая сторона (в writeStore это свежая правка)
+  }
+  const updated = x.updated > y.updated ? x.updated : y.updated;
+  const del = (x.deleted && x.updated >= y.updated) || (y.deleted && y.updated >= x.updated);
+  return {id: x.id, date: x.date, day: x.day, items, updated, ...(del ? {deleted: true} : {})};
+}
+function merge(a, b) {
+  const map = {};
+  for (const w of [...cleanList(a), ...cleanList(b)]) map[w.id] = map[w.id] ? mergeOne(map[w.id], w) : w;
+  return Object.values(map).sort((p, q) => p.id.localeCompare(q.id));
+}
+// Одинаковый вид списка для сравнения «изменилось ли»
+function canon(list) {
+  return JSON.stringify(cleanList(list).sort((p, q) => p.id.localeCompare(q.id))
+    .map(w => ({...w, items: Object.keys(w.items).sort().map(k => [k, w.items[k]])})));
+}
+
+async function gh(path, opts = {}) {
+  const r = await fetch("https://api.github.com" + path, {
+    ...opts,
+    headers: {"Authorization": "Bearer " + settings.token, "Accept": "application/vnd.github+json", "Content-Type": "application/json"},
+  });
+  if (!r.ok) throw new Error("GitHub " + r.status);
+  return r.json();
+}
+
+function scheduleSync() {
+  if (!settings.token) return;
+  setDot("wait", "Есть несохранённое в облаке");
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncNow, 3000);
+}
+
+async function syncNow() {
+  if (!settings.token) return;
+  // Правка пришла во время отправки — повторим сразу после неё, иначе она ждала бы следующего повода
+  if (syncBusy) { syncAgain = true; return; }
+  if (!navigator.onLine) { setDot("wait", "Нет сети — сохраню позже"); return; }
+  syncBusy = true;
+  setDot("wait", "Синхронизация…");
+  // Gist запоминаем в начале: если его сменили посреди запроса, данные одного не уйдут в другой
+  const gid = settings.gistId;
+  try {
+    let remote = [];
+    if (gid) {
+      const g = await gh("/gists/" + gid);
+      const f = g.files[GIST_FILE];
+      if (f) remote = (JSON.parse(f.content || "{}").workouts) || [];
+    }
+    if (settings.gistId !== gid) { syncAgain = true; return; }
+    const merged = merge(store.workouts, remote);
+    const localChanged = canon(store.workouts) !== canon(merged);
+    store.workouts = merged;
+    writeStore();  // может подтянуть записи другой вкладки — отправляем уже их
+    const after = canon(store.workouts);
+    const content = JSON.stringify({version: 1, workouts: store.workouts}, null, 1);
+    if (!gid) {
+      const g = await gh("/gists", {method: "POST", body: JSON.stringify({description: "Дневник зала (gym-log)", public: false,
+        files: {[GIST_FILE]: {content}}})});
+      // Пока создавали, пользователь мог вписать свой Gist — его не трогаем
+      if (!settings.gistId) {
+        settings.gistId = g.id; saveSettings();
+        const inp = document.getElementById("setGist"); if (inp) inp.value = g.id;
+      } else syncAgain = true;
+    } else if (canon(remote) !== after) {
+      await gh("/gists/" + gid, {method: "PATCH", body: JSON.stringify({files: {[GIST_FILE]: {content}}})});
+    }
+    // Пока шла отправка, могли вписать новое — тогда честно «ждёт» и сразу отправляем ещё раз
+    if (canon(store.workouts) !== after) { syncAgain = true; setDot("wait", "Есть несохранённое в облаке"); }
+    else setDot("ok", "Сохранено в облаке " + new Date().toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"}));
+    if (localChanged) renderUnlessTyping();
+  } catch (e) {
+    setDot("err", e.message === "GitHub 401" ? "Токен не подходит" : "Ошибка: " + e.message);
+  } finally {
+    syncBusy = false;
+    if (syncAgain) { syncAgain = false; setTimeout(syncNow, 0); }
+  }
+}
+
+// ---------- Общее ----------
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2200);
+}
+function applyTheme() {
+  if (settings.theme === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", settings.theme);
+}
+
+// Пришли новые данные из облака: перерисуем, но не посреди ввода (иначе пропадёт клавиатура)
+function renderUnlessTyping() {
+  const a = document.activeElement;
+  if (a && a.classList && a.classList.contains("num-in")) {
+    // Перешёл в соседнее поле — ждём и его; перерисуем, когда ввод кончится
+    a.addEventListener("blur", () => setTimeout(renderUnlessTyping, 0), {once: true});
+  } else render();
+}
+
+function render() {
+  const app = document.getElementById("app");
+  app.innerHTML = view === "today" ? renderToday() : view === "progress" ? renderProgress()
+    : view === "history" ? renderHistory() : renderSettings();
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+}
+
+document.querySelector("nav").addEventListener("click", e => {
+  const b = e.target.closest("button[data-view]"); if (!b) return;
+  view = b.dataset.view; render(); window.scrollTo(0, 0);
+});
+document.getElementById("themeBtn").onclick = () => {
+  const dark = settings.theme === "dark" || (settings.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  settings.theme = dark ? "light" : "dark"; saveSettings(); applyTheme(); if (view === "settings") render();
+};
+
+const app = document.getElementById("app");
+app.addEventListener("click", e => {
+  const t = e.target;
+  const chip = t.closest("[data-day]");
+  if (chip) { chosenDay = +chip.dataset.day; render(); return; }
+  const card = t.closest("[data-ex]");
+  const act = t.closest("[data-act]");
+  if (card && act) {
+    const id = card.dataset.ex, inp = card.querySelector('[data-f="w"]');
+    if (act.dataset.act === "done") {
+      const w = workoutFor(chosenDay, false);
+      const it = w && w.items[id];
+      if (!it || it.w == null) { inp.focus(); toast("Сначала впиши вес"); return; }
+      updateItem(id, {done: !it.done});
+      return;
+    }
+    let v = parseNum(inp.value);
+    if (v == null) v = parseNum(inp.placeholder) || 0;
+    v = Math.max(0, v + (act.dataset.act === "plus" ? settings.step : -settings.step));
+    inp.value = fmt(v);
+    updateItem(id, {w: v});
+    return;
+  }
+  if (t.matches(".pics img")) {
+    const v = document.createElement("div"); v.className = "viewer";
+    v.innerHTML = `<img src="${t.getAttribute("src")}" alt="">`; v.onclick = () => v.remove();
+    document.body.appendChild(v); return;
+  }
+  const del = t.closest("[data-del]");
+  if (del) {
+    if (!confirm("Удалить эту тренировку?")) return;
+    const w = store.workouts.find(x => x.id === del.dataset.del);
+    w.deleted = true; w.updated = new Date().toISOString(); saveStore(); render(); return;
+  }
+  const ed = t.closest("[data-edit]");
+  if (ed) {
+    const w = store.workouts.find(x => x.id === ed.dataset.edit);
+    if (w.date !== todayStr()) { toast("Править можно только сегодняшнюю тренировку"); return; }
+    chosenDay = w.day; view = "today"; render(); return;
+  }
+  const hi = t.closest("[data-hist]");
+  if (hi && !t.closest("button")) { openHist = openHist === hi.dataset.hist ? null : hi.dataset.hist; render(); return; }
+  const th = t.closest("[data-theme]");
+  if (th) { settings.theme = th.dataset.theme; saveSettings(); applyTheme(); render(); return; }
+  if (t.id === "syncNow") { const tok = document.getElementById("setToken").value.trim(); if (tok) settings.token = tok;
+    settings.gistId = document.getElementById("setGist").value.trim(); saveSettings(); syncNow(); return; }
+  if (t.id === "exportBtn") {
+    const blob = new Blob([JSON.stringify({version: 1, workouts: store.workouts}, null, 1)], {type: "application/json"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "gymlog-" + todayStr() + ".json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+});
+
+app.addEventListener("input", e => {
+  const t = e.target, card = t.closest("[data-ex]");
+  if (!card || !t.dataset.f) return;
+  const v = cleanNum(parseNum(t.value));  // минус и мусор не сохраняем
+  if (t.dataset.f === "w") updateItem(card.dataset.ex, {w: v});
+  else updateItem(card.dataset.ex, {[t.dataset.f]: v == null ? 0 : Math.round(v)});  // пустое поле = 0, тоннаж не считается
+});
+app.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "exSel") { progressEx = t.value; render(); }
+  if (t.id === "setStep") { settings.step = parseNum(t.value) || 2.5; saveSettings(); }
+  if (t.id === "importFile" && t.files[0]) {
+    t.files[0].text().then(txt => {
+      const data = JSON.parse(txt);
+      if (!Array.isArray(data.workouts)) throw new Error("bad");
+      store.workouts = merge(store.workouts, data.workouts); saveStore(); toast("Загружено: " + data.workouts.length); render();
+    }).catch(() => toast("Файл не подходит"));
+  }
+});
+// Выбор поля веса выделяет число — удобно перепечатать
+app.addEventListener("focusin", e => { if (e.target.classList.contains("num-in")) setTimeout(() => e.target.select(), 0); });
+
+window.addEventListener("online", syncNow);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); });
+
+applyTheme();
+render();
+if (settings.token) syncNow(); else setDot("", "Только этот телефон — синхронизация выключена");
+</script>
+</body>
+</html>
