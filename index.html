@@ -142,7 +142,7 @@ const TRAIN_DAYS = PLAN.days.filter(d => !d.rest);
 const EXERCISES = {};
 PLAN.days.forEach(d => d.exercises.forEach((e, i) => EXERCISES[e.id] = {...e, day: d, idx: i + 1}));
 
-const STORE_KEY = "gymlog.v1";
+const STORE_KEY = "gymlog.v2";
 const SETTINGS_KEY = "gymlog.settings.v1";
 
 function safeGet(key, fallback) {
@@ -547,7 +547,7 @@ function renderSettings() {
 }
 
 // ---------- Синхронизация с Gist ----------
-const GIST_FILE = "gymlog.json";
+const GIST_FILE = "gymlog2.json";
 let syncTimer = null, syncBusy = false, syncAgain = false, syncMsg = "";
 
 function setDot(state, msg) {

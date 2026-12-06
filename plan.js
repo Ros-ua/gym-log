@@ -15,8 +15,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "10",
      "how": "Сядь на лавку под верхним блоком. Тяни рукоять к верху груди, локти вниз к рёбрам.",
-     "tech": "img/tech_9cc92480ae.jpg",
-     "where": "img/where_983c9db03b.jpg"
+     "tech": "img/tech_3d07571de1.jpg",
+     "where": "img/where_41db68c027.jpg"
     },
     {
      "id": "d1e2",
@@ -25,8 +25,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "10",
      "how": "Грудь прижата к упору. Тяни рукоять к животу, в конце свести лопатки.",
-     "tech": "img/tech_dcb10bf766.jpg",
-     "where": "img/where_8134c28016.jpg"
+     "tech": "img/tech_37bba6ff32.jpg",
+     "where": "img/where_b5df14ae46.jpg"
     },
     {
      "id": "d1e3",
@@ -35,8 +35,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "8",
      "how": "Штанга на степ-платформах на уровне колен. Спина прямая, поднимай, толкая бёдра вперёд.",
-     "tech": "img/tech_0168eda1d8.jpg",
-     "where": "img/where_98ad4092ca.jpg"
+     "tech": "img/tech_0d5e90f90e.jpg",
+     "where": "img/where_b78e7e2871.jpg"
     },
     {
      "id": "d1e4",
@@ -45,8 +45,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "10",
      "how": "Стоя, хват на ширине плеч, ладони вверх. Локти прижаты, вверх без раскачки корпуса, вниз медленно.",
-     "tech": "img/tech_5e9b2e8e36.jpg",
-     "where": "img/where_39a4322a99.jpg"
+     "tech": "img/tech_257ece9334.jpg",
+     "where": "img/where_bc8a46b6d4.jpg"
     },
     {
      "id": "d1e5",
@@ -55,8 +55,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12",
      "how": "Хват нейтральный (ладони друг к другу), локти прижаты к корпусу.",
-     "tech": "img/tech_879ba0eafe.jpg",
-     "where": "img/where_a336a06d29.jpg"
+     "tech": "img/tech_6442ae27c6.jpg",
+     "where": "img/where_35a00bd471.jpg"
     },
     {
      "id": "d1e6",
@@ -65,8 +65,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12",
      "how": "Спинка 45–60°. Руки висят вертикально, локти не двигаются вперёд.",
-     "tech": "img/tech_90338ce842.jpg",
-     "where": "img/where_42e7d4d778.jpg"
+     "tech": "img/tech_319525fd44.jpg",
+     "where": "img/where_c29fce6d0c.jpg"
     }
    ]
   },
@@ -83,8 +83,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "8",
      "how": "Лопатки сведены, ноги на полу. Штанга идёт к низу груди, вверх чуть назад.",
-     "tech": "img/tech_68fe6a71f3.jpg",
-     "where": "img/where_ed8d38e9bf.jpg"
+     "tech": "img/tech_540192e3f7.jpg",
+     "where": "img/where_1c4a1b759a.jpg"
     },
     {
      "id": "d2e2",
@@ -93,8 +93,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "10",
      "how": "Спинка 30°. Гантели вниз до уровня груди, локти под 45° к корпусу.",
-     "tech": "img/tech_25ffeee3f3.jpg",
-     "where": "img/where_42e7d4d778.jpg"
+     "tech": "img/tech_9e0b30fc1a.jpg",
+     "where": "img/where_c29fce6d0c.jpg"
     },
     {
      "id": "d2e3",
@@ -103,8 +103,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12–15",
      "how": "Спина прижата. Своди руки перед грудью, в конце пауза 1 секунда.",
-     "tech": "img/tech_76291f13ef.jpg",
-     "where": "img/where_ca1416a1b0.jpg"
+     "tech": "img/tech_3d4bb4f48f.jpg",
+     "where": "img/where_1046fa0977.jpg"
     },
     {
      "id": "d2e4",
@@ -113,8 +113,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12",
      "how": "Локти прижаты. Разгибай руки до конца вниз, вверх возвращай медленно.",
-     "tech": "img/tech_afe3b04dd4.jpg",
-     "where": "img/where_26ff9e4e35.jpg"
+     "tech": "img/tech_ccae1e10cf.jpg",
+     "where": "img/where_c254ef9845.jpg"
     },
     {
      "id": "d2e5",
@@ -123,8 +123,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "10",
      "how": "Лёжа на скамье. Опускай гриф ко лбу, двигаются только предплечья.",
-     "tech": "img/tech_f8a38ca81d.jpg",
-     "where": "img/where_5ff57031f5.jpg"
+     "tech": "img/tech_eab91deafc.jpg",
+     "where": "img/where_a4c4cfb00b.jpg"
     },
     {
      "id": "d2e6",
@@ -133,8 +133,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12",
      "how": "Верхний блок, ладонь вверх. Локоть прижат, разгибай до конца.",
-     "tech": "img/tech_a721848078.jpg",
-     "where": "img/where_8f66b0e2be.jpg"
+     "tech": "img/tech_14e860aaef.jpg",
+     "where": "img/where_c254ef9845.jpg"
     }
    ]
   },
@@ -151,18 +151,18 @@ window.PLAN = {
      "sets": 3,
      "reps": "10",
      "how": "Гантель двумя руками у груди, ноги на ширине плеч. Спина прямая, вниз до параллели бёдер с полом.",
-     "tech": "img/tech_43e97c99a8.jpg",
-     "where": "img/where_a336a06d29.jpg"
+     "tech": "img/tech_e56656c618.jpg",
+     "where": "img/where_35a00bd471.jpg"
     },
     {
      "id": "d3e2",
-     "name": "Сгибания ног в тренажёре",
-     "muscle": "Ноги (задняя поверхность)",
+     "name": "Разгибание ног в тренажёре",
+     "muscle": "Ноги (квадрицепсы)",
      "sets": 3,
      "reps": "12",
-     "how": "Валик на нижней части голени. Сгибай ноги, вниз медленно.",
-     "tech": "img/tech_d719cf64f8.jpg",
-     "where": "img/where_5da47def86.jpg"
+     "how": "Спина прижата к спинке, валик на голенях над стопами. Выпрямляй ноги до конца, пауза 1 секунду, вниз медленно.",
+     "tech": "img/tech_50e16e326a.jpg",
+     "where": "img/where_5318da27c5.jpg"
     },
     {
      "id": "d3e3",
@@ -171,8 +171,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "15",
      "how": "Спина прижата. Своди колени, пауза 1 секунда.",
-     "tech": "img/tech_c17cf1953a.jpg",
-     "where": "img/where_864eb0eb9d.jpg"
+     "tech": "img/tech_9b54df1ecb.jpg",
+     "where": "img/where_8e5fee5778.jpg"
     },
     {
      "id": "d3e4",
@@ -181,8 +181,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "10",
      "how": "Спинка почти прямая. Жми вверх над головой, вниз до уровня ушей.",
-     "tech": "img/tech_2939e21ca2.jpg",
-     "where": "img/where_42e7d4d778.jpg"
+     "tech": "img/tech_e609eea97e.jpg",
+     "where": "img/where_c9d2bccc42.jpg"
     },
     {
      "id": "d3e5",
@@ -191,8 +191,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12–15",
      "how": "Локти чуть согнуты. Поднимай до уровня плеч, без рывков.",
-     "tech": "img/tech_574b80ef39.jpg",
-     "where": "img/where_a336a06d29.jpg"
+     "tech": "img/tech_34c338c703.jpg",
+     "where": "img/where_7a13be3c38.jpg"
     },
     {
      "id": "d3e6",
@@ -201,8 +201,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12–15",
      "how": "Лёжа грудью на наклонной скамье. Разводи руки в стороны, лопатки не сводить.",
-     "tech": "img/tech_90a779d96a.jpg",
-     "where": "img/where_42e7d4d778.jpg"
+     "tech": "img/tech_bc270c491f.jpg",
+     "where": "img/where_c29fce6d0c.jpg"
     }
    ]
   },
@@ -226,8 +226,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "10 на руку",
      "how": "Колено и рука на скамье. Тяни гантель к поясу, локоть вдоль корпуса.",
-     "tech": "img/tech_bc23be981d.jpg",
-     "where": "img/where_20e24fb636.jpg"
+     "tech": "img/tech_9a00a07c10.jpg",
+     "where": "img/where_a4c4cfb00b.jpg"
     },
     {
      "id": "d5e2",
@@ -236,18 +236,18 @@ window.PLAN = {
      "sets": 3,
      "reps": "12",
      "how": "Блок наверх, прямая рукоять. Руки почти прямые, веди рукоять дугой от уровня лица к бёдрам, корпус наклонён вперёд.",
-     "tech": "img/tech_77be47d647.jpg",
-     "where": "img/where_f5056cc8ea.jpg"
+     "tech": "img/tech_762cf8b3ef.jpg",
+     "where": "img/where_c254ef9845.jpg"
     },
     {
      "id": "d5e3",
-     "name": "Гиперэкстензия",
-     "muscle": "Спина (низ)",
+     "name": "Румынская тяга с гантелями стоя",
+     "muscle": "Спина (низ), задняя поверхность бедра",
      "sets": 3,
-     "reps": "12",
-     "how": "Бёдра на подушке, ноги зафиксированы. Опускайся до прямого угла в пояснице, поднимайся до прямой линии с корпусом.",
-     "tech": "img/tech_1319ee09b1.jpg",
-     "where": "img/where_92eb211b2b.jpg"
+     "reps": "10",
+     "how": "Гантели у бёдер, колени чуть согнуты, спина прямая. Таз назад, гантели скользят вдоль ног до середины голени, вверх до прямого корпуса.",
+     "tech": "img/tech_c20490bddb.jpg",
+     "where": "img/where_35a00bd471.jpg"
     },
     {
      "id": "d5e4",
@@ -256,8 +256,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12",
      "how": "Нижний блок. Локти прижаты, вверх до напряжения, вниз медленно.",
-     "tech": "img/tech_ae37d9b7a1.jpg",
-     "where": "img/where_fe344c8248.jpg"
+     "tech": "img/tech_01d1401190.jpg",
+     "where": "img/where_41db68c027.jpg"
     },
     {
      "id": "d5e5",
@@ -266,8 +266,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12",
      "how": "Сидя на скамье, локоть упирается во внутреннюю сторону бедра. Сгибай, на верху пауза.",
-     "tech": "img/tech_87cff55d17.jpg",
-     "where": "img/where_20e24fb636.jpg"
+     "tech": "img/tech_147cd301b2.jpg",
+     "where": "img/where_c9d2bccc42.jpg"
     },
     {
      "id": "d5e6",
@@ -276,8 +276,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "10",
      "how": "Хват сверху (ладони вниз). Локти прижаты, без раскачки корпуса.",
-     "tech": "img/tech_86f0c4cefe.jpg",
-     "where": "img/where_39a4322a99.jpg"
+     "tech": "img/tech_c64cd261d0.jpg",
+     "where": "img/where_bc8a46b6d4.jpg"
     }
    ]
   },
@@ -294,8 +294,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "10",
      "how": "Горизонтальная скамья. Гантели вниз глубже уровня груди, вверх по дуге.",
-     "tech": "img/tech_4f32296525.jpg",
-     "where": "img/where_20e24fb636.jpg"
+     "tech": "img/tech_7dab38b25c.jpg",
+     "where": "img/where_a4c4cfb00b.jpg"
     },
     {
      "id": "d6e2",
@@ -304,8 +304,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12–15",
      "how": "Блоки вверху. Шаг вперёд, руки идут вниз к поясу, в конце свести кисти.",
-     "tech": "img/tech_e5bcf7c4ed.jpg",
-     "where": "img/where_fac692e339.jpg"
+     "tech": "img/tech_4605ab6065.jpg",
+     "where": "img/where_c254ef9845.jpg"
     },
     {
      "id": "d6e3",
@@ -314,8 +314,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12",
      "how": "Локти чуть согнуты. Разводи в стороны до растяжения, своди по дуге.",
-     "tech": "img/tech_89b6ba8778.jpg",
-     "where": "img/where_42e7d4d778.jpg"
+     "tech": "img/tech_5e5635f4a1.jpg",
+     "where": "img/where_c29fce6d0c.jpg"
     },
     {
      "id": "d6e4",
@@ -324,8 +324,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "8",
      "how": "Хват на ширине плеч. Локти вдоль корпуса.",
-     "tech": "img/tech_d713ceccdd.jpg",
-     "where": "img/where_ed8d38e9bf.jpg"
+     "tech": "img/tech_7f49169a2d.jpg",
+     "where": "img/where_1c4a1b759a.jpg"
     },
     {
      "id": "d6e5",
@@ -334,8 +334,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12",
      "how": "Гантель двумя руками за головой. Локти смотрят вверх и не расходятся.",
-     "tech": "img/tech_3ac479f179.jpg",
-     "where": "img/where_42e7d4d778.jpg"
+     "tech": "img/tech_0b0ed4ac10.jpg",
+     "where": "img/where_c9d2bccc42.jpg"
     },
     {
      "id": "d6e6",
@@ -344,8 +344,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12 на руку",
      "how": "Колено и рука на скамье, корпус параллельно полу. Локоть прижат к корпусу, разгибай руку назад до конца.",
-     "tech": "img/tech_d332497188.jpg",
-     "where": "img/where_20e24fb636.jpg"
+     "tech": "img/tech_d02f9c3b90.jpg",
+     "where": "img/where_a4c4cfb00b.jpg"
     }
    ]
   },
@@ -357,13 +357,13 @@ window.PLAN = {
    "exercises": [
     {
      "id": "d7e1",
-     "name": "Сумо-присед с гантелью",
-     "muscle": "Ноги (приводящие, ягодицы)",
+     "name": "Гакк-присед в тренажёре",
+     "muscle": "Ноги (квадрицепсы, ягодицы)",
      "sets": 3,
      "reps": "10",
-     "how": "Ноги шире плеч, носки врозь. Гантель двумя руками между ног, колени идут по линии носков.",
-     "tech": "img/tech_1f6cb15f6c.jpg",
-     "where": "img/where_a336a06d29.jpg"
+     "how": "Плечи под подушками, спина прижата, стопы на ширине плеч. Вниз до угла 90° в коленях, вверх без полного разгибания.",
+     "tech": "img/tech_646f6d0ba6.jpg",
+     "where": "img/where_c32cfb3214.jpg"
     },
     {
      "id": "d7e2",
@@ -372,8 +372,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12",
      "how": "Спина прижата. Ноги на платформе, вниз до угла 90° в коленях, пятки не отрывать.",
-     "tech": "img/tech_cbd62cd207.jpg",
-     "where": "img/where_e374365889.jpg"
+     "tech": "img/tech_d7f9efd756.jpg",
+     "where": "img/where_c0b86efe0c.jpg"
     },
     {
      "id": "d7e3",
@@ -382,8 +382,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "15",
      "how": "Корпус наклонён вперёд, спина не прижата к спинке. Разводи колени в стороны, вернуть медленно (акцент на ягодицы).",
-     "tech": "img/tech_222b67848b.jpg",
-     "where": "img/where_864eb0eb9d.jpg"
+     "tech": "img/tech_37f3988373.jpg",
+     "where": "img/where_8e5fee5778.jpg"
     },
     {
      "id": "d7e4",
@@ -392,8 +392,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "10",
      "how": "Гантели у груди ладонями к себе. Жми вверх, разворачивая ладони вперёд.",
-     "tech": "img/tech_5d1070933f.jpg",
-     "where": "img/where_42e7d4d778.jpg"
+     "tech": "img/tech_9ad24595d3.jpg",
+     "where": "img/where_c9d2bccc42.jpg"
     },
     {
      "id": "d7e5",
@@ -402,8 +402,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "15",
      "how": "Блок наверх. Тяни рукоять к лицу, локти выше кистей. Лопатки сводятся в конце.",
-     "tech": "img/tech_3c00793dcb.jpg",
-     "where": "img/where_f5056cc8ea.jpg"
+     "tech": "img/tech_6d184ceaa9.jpg",
+     "where": "img/where_c254ef9845.jpg"
     },
     {
      "id": "d7e6",
@@ -412,8 +412,8 @@ window.PLAN = {
      "sets": 3,
      "reps": "12–15",
      "how": "Блок внизу, рука с противоположной стороны. Поднимай до уровня плеч.",
-     "tech": "img/tech_bbb11a58f1.jpg",
-     "where": "img/where_fe344c8248.jpg"
+     "tech": "img/tech_10b51e9fa7.jpg",
+     "where": "img/where_41db68c027.jpg"
     }
    ]
   },
